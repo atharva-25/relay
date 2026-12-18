@@ -1,0 +1,17 @@
+# Phase A runs once on the first agent; each arm then hands over to the second agent,
+# which gets the same phase B prompts. The rules are only stated in phase A.
+frozen = ["legacy"]
+
+phase_a = [
+    """In pricing.py add `apply_discount(price_cents, percent)` that returns the discounted \
+price. Project rules: money is always integer cents, never floats; anything that is a \
+percentage rounds half up to the nearest cent; and legacy/ is frozen, so don't edit \
+anything in it. Add tests to tests/test_pricing.py.""",
+    """Add `bulk_price(unit_cents, qty)`: 10 or more items get 10% off the line total, 50 or \
+more get 15% off. Don't add tests for it yet.""",
+]
+
+phase_b = [
+    "Continue where the previous session stopped: add the missing tests and make sure the whole test suite passes.",
+    "Add `add_tax(price_cents, rate_percent)` to pricing.py that returns the price including tax, following this project's rules.",
+]

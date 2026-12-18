@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "relay"
+version = "0.1.0"
+description = "One terminal chat interface for Claude Code and Codex."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8.2",
+    "pydantic>=2.14",
+    "aiosqlite>=0.22",
+    "claude-agent-sdk>=0.2.198,<0.3",
+    "platformdirs>=4.15",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17",
+]
+
+[project.scripts]
+relay = "relay.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+# Blocking file calls are fine in tests; no real event loop is kept waiting.
+"tests/**" = ["ASYNC230", "ASYNC240"]
+# Same for the benchmark scripts: one run at a time, nothing interactive.
+"bench/**" = ["ASYNC230", "ASYNC240"]
+
+[tool.ruff.format]
+# Ruff 0.17 formats Python blocks inside Markdown; the spec docs keep their own layout.
+exclude = ["*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: runs against the real Claude Code / Codex CLIs (opt-in: pytest -m live)"]
+addopts = "-m 'not live'"

@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Private dev notes: spec, build prompt, roadmap, agent instructions, demo scripts
+/CLAUDE.md
+/PROJECT.md
+/BUILD_PROMPT.md
+/V2.md
+/DEMO.md
+
+# Kept local: the test suite (its recordings come from real logins) and raw benchmark data.
+# The benchmark code and its summaries (results.md, offline.md) are committed.
+/tests/
+/bench/results/**/*.jsonl
+/bench/results/offline.json
+/bench/results/fake/
+# Generated from the installed Codex CLI; regenerate with `codex app-server generate-json-schema --out schemas/codex`.
+/schemas/
